@@ -2,17 +2,17 @@
 #include <stdlib.h>
 #include "kmp.h"
 
-int KMP(char *text, char *pattern)
+int KMP(char *text, char *pattern, int t, int p)
 {
     int i = 0;
     int j = 0;
-    int len_t = sizeof(text);
-    int len_p = sizeof(pattern);
-    int next[sizeof(pattern)] = {0};
-    getNext(&pattern, &next);
-    while (i < len_t && j < len_p)
+    // const int len_t = strlen(text);
+    // const int len_p = strlen(pattern);
+    int next[p];
+    getNext(pattern, next, p);
+    while (i < t && j < p)
     {
-        if (text[i] = pattern[j])
+        if (text[i] == pattern[j])
         {
             i++;
             j++;
@@ -27,7 +27,7 @@ int KMP(char *text, char *pattern)
                 i++;
         }
     }
-    if (j == len_p)
+    if (j == p)
     {
         return i - j;
     }

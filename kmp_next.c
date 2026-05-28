@@ -1,24 +1,23 @@
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-void getNext(char *pattern,int *next)
+void getNext(char *pattern, int *next, int len)
 {
     int j = 0;
     next[0] = 0;
-    int len = sizeof(pattern);
+    // int len = sizeof(pattern);
 
     for (int i = 1; i < len; i++)
     {
-        while (j>0 && pattern[i] != pattern[j])     //j 回退
+        while (j > 0 && pattern[i] != pattern[j]) // j 回退
         {
-            j = next[j-1];      
+            j = next[j - 1];
         }
-        
+
         if (pattern[j] == pattern[i])
         {
             j++;
         }
-        next[i]=j;      // 存入next数组
+        next[i] = j; // 存入next数组
     }
-    
 }
